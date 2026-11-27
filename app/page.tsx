@@ -1,6 +1,7 @@
 "use client"
 import { generateTextAction } from "@/app/actions/aiActions"
 import { useState } from "react"
+import ReactMarkdown from "react-markdown"
 
 const Home = () => {
 
@@ -16,32 +17,47 @@ const Home = () => {
 
 
   return (
-    <main className="flex w-screen h-screen flex-col items-center justify-between px-4 py-6">
+    <main className="flex h-screen w-full flex-col overflow-hidden bg-neutral-950 px-4 py-6">
 
-      {
-        output && (
-          <div>
-          <h1 className="text-2xl font-bold mb-4">AI Response:</h1>
-          {output}
-          </div>
-  )
-      }
+  {/* AI Response Area */}
+  <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-y-auto pb-6">
 
-  <div className="input-area fixed bottom-6 px-24 py-2 flex items-center justify-between w-full ">
-    <input 
-    className="border p-2 rounded-md w-[80%] outline-none" 
-    placeholder="Type your message here..."
-    value={prompt}
-    onChange={(e)=> setPrompt(e.target.value)}
-    />
-    <button 
-    onClick={handleSendPrompt}
-    className="bg-neutral-700 text-white p-2 cursor-pointer rounded-md ml-4 w-[18%]">
-      Send
-    </button>
+    {output && (
+      <div className="w-full rounded-xl bg-neutral-900 p-6 text-neutral-100 shadow-lg">
+
+        <h1 className="mb-5 text-xl font-semibold">
+          AI Response
+        </h1>
+
+        <div className="prose prose-invert max-w-none leading-7">
+          <ReactMarkdown>{output}</ReactMarkdown>
+        </div>
+
+      </div>
+    )}
+
   </div>
 
-    </main>
+  {/* Fixed Input Area */}
+  <div className="mx-auto flex w-full max-w-4xl items-center gap-3 border-t border-neutral-800 bg-neutral-950 px-2 pt-4">
+
+    <input
+      className="w-full rounded-xl border border-neutral-700 bg-neutral-900 p-3 text-white outline-none transition focus:border-neutral-400"
+      placeholder="Type your message here..."
+      value={prompt}
+      onChange={(e) => setPrompt(e.target.value)}
+    />
+
+    <button
+      onClick={handleSendPrompt}
+      className="rounded-xl bg-neutral-700 cursor-pointer px-6 py-3 text-white transition hover:bg-neutral-600"
+    >
+      Send
+    </button>
+
+  </div>
+
+</main>
   )
 }
 
